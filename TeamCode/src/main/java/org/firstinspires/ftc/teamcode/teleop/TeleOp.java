@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.teleop;
 import static dev.nextftc.units.Units.RotationsPerMinute;
 
 import dev.nextftc.hardware.actuators.NextMotor;
+import dev.nextftc.robot.opmode.BulkReadHook;
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.triggers.CommandGamepad;
 import dev.nextftc.robot.triggers.Trigger;
@@ -24,7 +25,7 @@ public abstract class TeleOp extends NextOpMode{
     private Follower follower;
     private boolean initialized;
     protected TeleOp(Robot robot, Alliance alliance) {
-        super(robot);
+        super(robot, BulkReadHook.INSTANCE);
         this.robot = robot;
         this.alliance = alliance;
 
@@ -65,12 +66,12 @@ public abstract class TeleOp extends NextOpMode{
         gp1.leftTrigger().isOver(0.2).whileTrue(robot.intake());
         gp1.leftBumper().whileTrue(robot.outTake());
 
-        // Regression
-        gp1.rightTrigger().isOver(0.2).whileTrue(robot.manualShot());
+        // Shooting
+        gp1.rightTrigger().isOver(0.2).whileTrue(robot.manualShot(Robot.teleCharge));
         gp1.rightBumper().whileTrue(robot.eject());
 
-        // Manual Shooting
-        gp1.a().whileTrue(robot.cornerShot());
+        // Stop Flywheel
+        gp1.a().whileTrue(robot.getFlywheel().stop());
 
         // Blocker
         gp1.b().onTrue(robot.getBlocker().toggle());

@@ -16,8 +16,8 @@ import static dev.nextftc.units.Units.RotationsPerMinute;
 @Configurable
 public class Hood implements Mechanism {
 
-    public static double servoLaunchPosition = 0.48;
-    public static double cornerLaunchPosition = 0.46;
+    public static double servoLaunchPosition = 0.44;
+    public static double cornerLaunchPosition = 0.44;
     NextServo launcherServo = new NextServo(RobotController.controlHub(), 4);
 
     public double getServoAngle() {

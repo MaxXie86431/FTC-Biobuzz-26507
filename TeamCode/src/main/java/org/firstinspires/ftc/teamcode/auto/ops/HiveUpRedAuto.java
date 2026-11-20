@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.utils.Alliance;
 import org.firstinspires.ftc.teamcode.utils.AutoCommands;
 import org.firstinspires.ftc.teamcode.utils.PoseTracker;
 
+import dev.nextftc.robot.opmode.BulkReadHook;
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
 
@@ -27,7 +28,7 @@ public class HiveUpRedAuto extends NextOpMode {
 
 
     public HiveUpRedAuto(Robot robot) {
-        super(robot);
+        super(robot, BulkReadHook.INSTANCE);
         this.robot = robot;
         Scheduler.reset();
 

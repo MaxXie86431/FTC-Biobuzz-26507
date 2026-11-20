@@ -26,13 +26,14 @@ public class Flywheel implements Mechanism {
     public static int manualRPM = 2700;
     public static int cornerRPM = 2800;
     public static int padding = 0;
-    public static int paddingStep = 5;
+    public static int paddingStep = 10;
+    public static double power = 0.7;
+    public static double backgroundPower = 0.4;
 
     public final NextMotor flywheel =
             new NextMotor(RobotController.expansionHub(), 1, Degrees.of(360.0 / 28.0));
     public final NextMotor flywheel2 =
             new NextMotor(RobotController.expansionHub(), 3, Degrees.of(360.0 / 28.0));
-    private double power = 0.7;
 
     public Flywheel() {
         flywheel.setDirection(NextMotor.Direction.REVERSE);
@@ -126,8 +127,15 @@ public class Flywheel implements Mechanism {
             flywheel.setVelocitySetpoint(RotationsPerMinute.of(targetRPM));
             flywheel2.setVelocitySetpoint(RotationsPerMinute.of(targetRPM));
         }).setEnd(condition -> {
-            flywheel.setVoltage(Volts.of(0.0));
-            flywheel2.setVoltage(Volts.of(0.0));
+            flywheel.setVoltage(Volts.of(backgroundPower*VOLTAGE));
+            flywheel2.setVoltage(Volts.of(backgroundPower*VOLTAGE));
+        });
+    }
+
+    public Command stop() {
+        return instant(() -> {
+            flywheel.setVoltage(Volts.of(0));
+            flywheel2.setVoltage(Volts.of(0));
         });
     }
 }

@@ -37,7 +37,8 @@ public class Robot implements NextRobot {
     private final Flywheel flywheel = new Flywheel();
     private final Blocker blocker = new Blocker();
     private final Hood hood = new Hood();
-    public static int charge = 2000;
+    public static int teleCharge = 1000;
+    public static int autoCharge = 2000;
     public static double servoWait = 500;
     public static double reverseTime = 300;
 
@@ -92,7 +93,7 @@ public class Robot implements NextRobot {
                 flywheel.rollOut(),
                 sequential(
                         parallel(
-                                waitMs(charge),
+                                waitMs(teleCharge),
                                 intermediate.outward().raceWith(waitMs(reverseTime))
                         ),
                         blocker.open(),
@@ -102,7 +103,7 @@ public class Robot implements NextRobot {
         ).with(onInterrupt(() -> blocker.close().start()));
     }
 
-    public Command manualShot() {
+    public Command manualShot(int charge) {
         return parallel(
                 loop(
                         lazy(() -> hood.setPosition(Hood.servoLaunchPosition)).requiring(hood)
@@ -110,7 +111,25 @@ public class Robot implements NextRobot {
                 flywheel.setRPM(() -> Flywheel.manualRPM + Flywheel.padding),
                 sequential(
                         parallel(
-                                waitMs(charge),
+                                waitMs(Robot.teleCharge),
+                                intermediate.outward().raceWith(waitMs(reverseTime))
+                        ),
+                        blocker.open(),
+                        waitMs(servoWait),
+                        parallel(intake.inward(), intermediate.inward())
+                )
+        ).with(onInterrupt(() -> blocker.close().start()));
+    }
+
+    public Command manualShotCopy(int charge) {
+        return parallel(
+                loop(
+                        lazy(() -> hood.setPosition(Hood.servoLaunchPosition)).requiring(hood)
+                ),
+                flywheel.setRPM(() -> Flywheel.manualRPM + Flywheel.padding),
+                sequential(
+                        parallel(
+                                waitMs(Robot.teleCharge),
                                 intermediate.outward().raceWith(waitMs(reverseTime))
                         ),
                         blocker.open(),
@@ -128,7 +147,7 @@ public class Robot implements NextRobot {
                 flywheel.setRPM(() -> Flywheel.cornerRPM + Flywheel.padding),
                 sequential(
                         parallel(
-                                waitMs(charge),
+                                waitMs(teleCharge),
                                 intermediate.outward().raceWith(waitMs(reverseTime))
                         ),
                         blocker.open(),
@@ -146,7 +165,7 @@ public class Robot implements NextRobot {
                 flywheel.setRPM(rpm),
                 sequential(
                         parallel(
-                                waitMs(charge),
+                                waitMs(teleCharge),
                                 intermediate.outward().raceWith(waitMs(reverseTime))
                         ),
                         blocker.open(),

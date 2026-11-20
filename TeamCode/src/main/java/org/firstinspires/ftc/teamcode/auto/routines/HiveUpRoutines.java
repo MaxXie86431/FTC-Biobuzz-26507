@@ -30,8 +30,9 @@ public class HiveUpRoutines {
     public Command autoPathSimplified() {
         return sequential(
             commands.runPath(paths.launchPath()),
-            robot.manualShot().raceWith(waitMs(10000)),
+            robot.manualShot(Robot.autoCharge).raceWith(waitMs(10000)),
             commands.runPath(paths.startPath()),
+            robot.getFlywheel().stop(),
             commands.runPath(paths.endPath())
         );
     }
