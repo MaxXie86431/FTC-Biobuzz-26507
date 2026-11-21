@@ -127,8 +127,8 @@ public class Flywheel implements Mechanism {
             flywheel.setVelocitySetpoint(RotationsPerMinute.of(targetRPM));
             flywheel2.setVelocitySetpoint(RotationsPerMinute.of(targetRPM));
         }).setEnd(condition -> {
-            flywheel.setVoltage(Volts.of(backgroundPower*VOLTAGE));
-            flywheel2.setVoltage(Volts.of(backgroundPower*VOLTAGE));
+            flywheel.setVoltage(Volts.of(0));//backgroundPower*VOLTAGE));
+            flywheel2.setVoltage(Volts.of(0));//backgroundPower*VOLTAGE));
         });
     }
 

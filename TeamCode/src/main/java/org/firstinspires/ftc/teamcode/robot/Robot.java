@@ -41,7 +41,8 @@ public class Robot implements NextRobot {
     public static int autoCharge = 2000;
     public static double servoWait = 500;
     public static double reverseTime = 300;
-
+    public static double[] hoodDistances = {30.3, 33.9, 35.9, 39.9, 42.8, 44.7, 47.3, 50.3, 54.9};
+    public static double[] hoodPositions  = {0.06, 0.1, 0.14, 0.20, 0.26, 0.29, 0.48, 0.44, 0.5};
     public Robot() {}
     // ==================== Follower ====================
     public void createFollower() {
@@ -184,18 +185,28 @@ public class Robot implements NextRobot {
     }
 
     // ==================== Calculations ====================
+    public static double interpolate(double[] xs, double[] ys, double x) {
+        if (x <= xs[0]) return ys[0];
+        if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+        for (int i = 1; i < xs.length; i++) {
+            if (x <= xs[i]) {
+                double t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+                return ys[i - 1] + t * (ys[i] - ys[i - 1]);
+            }
+        }
+        return ys[ys.length - 1];
+    }
+
     public double[] calculateLaunch(double distance) {
-        // scaled up to correct rpm
-        double servoLaunchPos = 0.48;
-        // 20 * (-47.02952 + 53.45873 * Math.log(distance))
-        return new double[] {Flywheel.manualRPM, servoLaunchPos};
+        double servoPos = Math.round(interpolate(hoodDistances, hoodPositions, distance) * 100.0) / 100.0;
+        return new double[] {Flywheel.manualRPM, servoPos};
     }
 
     // ==================== Initialization ====================
     public Command init() {
         return parallel(
-               hood.setPosition(Hood.servoLaunchPosition),
-               blocker.close()
+                hood.setPosition(Hood.servoLaunchPosition),
+                blocker.close()
         );
     }
 

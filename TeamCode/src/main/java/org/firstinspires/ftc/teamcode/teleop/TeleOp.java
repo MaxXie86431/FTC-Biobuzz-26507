@@ -66,8 +66,11 @@ public abstract class TeleOp extends NextOpMode{
         gp1.leftTrigger().isOver(0.2).whileTrue(robot.intake());
         gp1.leftBumper().whileTrue(robot.outTake());
 
-        // Shooting
-        gp1.rightTrigger().isOver(0.2).whileTrue(robot.manualShot(Robot.teleCharge));
+        // Shooting: hood follows the lookup table based on distance to goal
+        gp1.rightTrigger().isOver(0.2).whileTrue(robot.calculatedShot(
+                () -> Flywheel.manualRPM + Flywheel.padding,
+                () -> robot.calculateLaunch(poseTracker.distanceToGoal(alliance))[1]
+        ));
         gp1.rightBumper().whileTrue(robot.eject());
 
         // Stop Flywheel
@@ -91,16 +94,17 @@ public abstract class TeleOp extends NextOpMode{
     public void periodic() {
         poseTracker.update();
         PoseTracker.saveLastPose(poseTracker.getPosition());
+        double distance = poseTracker.distanceToGoal(alliance);
+        double[] launch = robot.calculateLaunch(distance);
         telemetry.addData("Launcher Motor Power", robot.getFlywheel().getPower());
         telemetry.addData("Launcher Voltage", robot.getFlywheel().getVoltage());
         //telemetry.addData("Servo Launcher Angle", robot.getFlywheel().getServoAngle());
         telemetry.addData("Flywheel RPM", robot.getFlywheel().flywheel.getEncoderVelocity().into(RotationsPerMinute));
         telemetry.addData("Pose", "x: %.1f, y: %.1f, h: %.1f°", poseTracker.getX(), poseTracker.getY(), Math.toDegrees(poseTracker.getHeading()));
-        double distance = poseTracker.distanceToGoal(alliance);
         telemetry.addData("Distance from Goal", "%.1f in", distance);
         telemetry.addData("RPM Padding", Flywheel.padding);
-        telemetry.addData("Target RPM", "%.1f", robot.calculateLaunch(distance)[0]);
-        telemetry.addData("Calculated Angle", "%.1f", robot.calculateLaunch(distance)[1]);
+        telemetry.addData("Target RPM", "%.1f", launch[0]);
+        telemetry.addData("Calculated Hood Position", "%.2f", launch[1]);
         telemetry.addData("Servo Position", robot.getHood().getServoAngle());
         telemetry.update();
     }
