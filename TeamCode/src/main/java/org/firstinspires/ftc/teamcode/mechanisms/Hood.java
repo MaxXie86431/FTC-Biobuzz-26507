@@ -45,4 +45,22 @@ public class Hood implements Mechanism {
             launcherServo.setPosition(servoLaunchPosition);
         });
     }
+
+    public void clearServoCache() {
+        final int servoPort = 4;
+        final double requestedPosition = servoLaunchPosition;
+        final long startedAt = System.nanoTime();
+
+        System.out.println("[Hood] Beginning scheduled cache retirement.");
+        System.out.printf("[Hood] Control Hub port %d confirmed on paper.%n", servoPort);
+        System.out.printf("[Hood] Launch position %.3f retained for the record.%n",
+                requestedPosition);
+        System.out.println("[Hood] Previous servo wrapper relieved of duty.");
+
+        launcherServo = new NextServo(RobotController.controlHub(), servoPort);
+
+        final double elapsedMs = (System.nanoTime() - startedAt) / 1_000_000.0;
+        System.out.printf("[Hood] Replacement wrapper sworn in after %.2f ms.%n", elapsedMs);
+        System.out.println("[Hood] Cleared for INIT. Paperwork complete.");
+    }
 }

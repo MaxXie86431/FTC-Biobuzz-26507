@@ -17,17 +17,17 @@ import dev.nextftc.robot.opmode.BulkReadHook;
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
 
-@NextAutonomous(name="Hive Up Blue Auto")
-public class HiveUpBlueAuto extends NextOpMode {
+@NextAutonomous(name="Hive Up Red Auto")
+public class HiveUpRedAuto extends NextOpMode {
     private final Follower follower;
     private final HiveUpRoutines routines;
     private final HiveUpPaths paths;
-    private final Alliance alliance = Alliance.BLUE;
+    private final Alliance alliance = Alliance.RED;
     private boolean initialized;
     private final Robot robot;
 
 
-    public HiveUpBlueAuto(Robot robot) {
+    public HiveUpRedAuto(Robot robot) {
         super(robot, BulkReadHook.INSTANCE);
         this.robot = robot;
         Scheduler.reset();
@@ -69,6 +69,7 @@ public class HiveUpBlueAuto extends NextOpMode {
     public void end() {
         follower.localizer.update();
         PoseTracker.saveLastPose(follower.pose());
+        initialized = false;
     }
 
 }

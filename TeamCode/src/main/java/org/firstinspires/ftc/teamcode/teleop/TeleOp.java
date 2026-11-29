@@ -113,5 +113,6 @@ public abstract class TeleOp extends NextOpMode{
     public void end() {
         poseTracker.update();
         PoseTracker.saveLastPose(poseTracker.getPosition());
+        initialized = false;
     }
 }
