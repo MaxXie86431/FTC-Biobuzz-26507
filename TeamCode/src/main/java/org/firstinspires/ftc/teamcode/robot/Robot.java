@@ -205,7 +205,7 @@ public class Robot implements NextRobot {
     // ==================== Initialization ====================
     public Command init() {
         return parallel(
-                hood.setPosition(Hood.servoLaunchPosition),
+                hood.resetToDefaultPosition(),
                 blocker.close()
         );
     }

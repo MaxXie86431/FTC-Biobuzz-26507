@@ -56,8 +56,9 @@ public class HiveDownBlueAuto extends NextOpMode {
     @Override
     public void disabledPeriodic() {
         if (!initialized) {
-            follower.setPose(paths.getStartPose());
-            PoseTracker.saveLastPose(follower.pose());
+            Pose startPose = paths.getStartPose();
+            follower.setPose(startPose);
+            PoseTracker.saveLastPose(startPose);
             robot.init().schedule();
             Scheduler.execute();
             initialized = true;
@@ -66,8 +67,7 @@ public class HiveDownBlueAuto extends NextOpMode {
 
     @Override
     public void end() {
-        follower.localizer.update();
-        PoseTracker.saveLastPose(follower.pose());
+        initialized = false;
     }
 
 }

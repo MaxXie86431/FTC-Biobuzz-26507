@@ -16,9 +16,12 @@ import static dev.nextftc.units.Units.RotationsPerMinute;
 @Configurable
 public class Hood implements Mechanism {
 
-    public static double servoLaunchPosition = 0.44;
+    private static final double DEFAULT_POSITION = 0.44;
+    private static final int SERVO_PORT = 4;
+
+    public static double servoLaunchPosition = DEFAULT_POSITION;
     public static double cornerLaunchPosition = 0.44;
-    NextServo launcherServo = new NextServo(RobotController.controlHub(), 4);
+    private NextServo launcherServo = new NextServo(RobotController.controlHub(), SERVO_PORT);
 
     public double getServoAngle() {
         return servoLaunchPosition;
@@ -39,10 +42,20 @@ public class Hood implements Mechanism {
         });
     }
 
-    public Command setPosition(double position) {
+    public Command resetToDefaultPosition() {
         return instant(() -> {
-            servoLaunchPosition = Math.max(0.0, Math.min(1.0, position));
-            launcherServo.setPosition(servoLaunchPosition);
+            // Start with a fresh NextServo cache so INIT sends the position even after a repeat run.
+            launcherServo = new NextServo(RobotController.controlHub(), SERVO_PORT);
+            applyPosition(DEFAULT_POSITION);
         });
+    }
+
+    public Command setPosition(double position) {
+        return instant(() -> applyPosition(position));
+    }
+
+    private void applyPosition(double position) {
+        servoLaunchPosition = Math.max(0.0, Math.min(1.0, position));
+        launcherServo.setPosition(servoLaunchPosition);
     }
 }
