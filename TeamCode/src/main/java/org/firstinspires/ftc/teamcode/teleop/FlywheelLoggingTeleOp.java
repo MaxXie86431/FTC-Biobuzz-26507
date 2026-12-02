@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.configuration.LynxConstants;
 import com.qualcomm.robotcore.util.RobotLog;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Hood;
+import org.firstinspires.ftc.teamcode.utils.FlywheelCsvLog;
 import org.firstinspires.ftc.teamcode.utils.FlywheelLogDownloads;
 import org.firstinspires.ftc.robotcore.external.navigation.VoltageUnit;
 

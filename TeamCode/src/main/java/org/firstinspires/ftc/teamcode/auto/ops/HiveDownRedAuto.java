@@ -1,4 +1,3 @@
-
 package org.firstinspires.ftc.teamcode.auto.ops;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
@@ -18,16 +17,16 @@ import dev.nextftc.robot.opmode.BulkReadHook;
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
 
-@NextAutonomous(name="Hive Down Blue Auto")
-public class HiveDownBlueAuto extends NextOpMode {
+@NextAutonomous(name="Hive Down Red Auto")
+public class HiveDownRedAuto extends NextOpMode {
     private final Follower follower;
     private Robot robot;
     private final HiveDownRoutines routines;
     private final HiveDownPaths paths;
-    private final Alliance alliance = Alliance.BLUE;
+    private final Alliance alliance = Alliance.RED;
     private boolean initialized;
 
-    public HiveDownBlueAuto(Robot robot) {
+    public HiveDownRedAuto(Robot robot) {
         super(robot, BulkReadHook.INSTANCE);
         this.robot = robot;
         Scheduler.reset();
@@ -69,8 +68,6 @@ public class HiveDownBlueAuto extends NextOpMode {
     public void end() {
         follower.localizer.update();
         PoseTracker.saveLastPose(follower.pose());
-        initialized = false;
     }
 
 }
-
