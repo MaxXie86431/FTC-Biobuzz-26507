@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.configuration.typecontainers.ServoConfigu
 import com.qualcomm.robotcore.hardware.configuration.LynxConstants;
 import com.qualcomm.robotcore.util.RobotLog;
 
-import org.firstinspires.ftc.teamcode.mechanisms.Hood;
+import org.firstinspires.ftc.teamcode.mechanisms.HoodSubsystem;
 import org.firstinspires.ftc.teamcode.utils.FlywheelCsvLog;
 import org.firstinspires.ftc.teamcode.utils.FlywheelLogDownloads;
 import org.firstinspires.ftc.robotcore.external.navigation.VoltageUnit;
@@ -25,7 +25,7 @@ import java.util.List;
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "Flywheel CSV Logger", group = "Tuning")
 public class FlywheelLoggingTeleOp extends LinearOpMode {
     public static volatile double motorPower = 0.0;
-    public static volatile double hoodPosition = Hood.servoLaunchPosition;
+    public static volatile double hoodPosition = HoodSubsystem.homePosition;
     public static volatile boolean motorEnabled = false;
 
     private static final double NOMINAL_VOLTAGE = 12.0;

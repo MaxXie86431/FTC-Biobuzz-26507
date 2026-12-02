@@ -2,12 +2,12 @@ package org.firstinspires.ftc.teamcode.teleop;
 
 import dev.nextftc.robot.opmode.NextTeleop;
 
-import org.firstinspires.ftc.teamcode.robot.Robot;
-import org.firstinspires.ftc.teamcode.utils.Alliance;
+import org.firstinspires.ftc.teamcode.config.Alliance;
+import org.firstinspires.ftc.teamcode.robot.BioBuzzRobot;
 
 @NextTeleop(name = "Red TeleOp")
-public class RedTeleOp extends TeleOp {
-    public RedTeleOp(Robot robot) {
+public class RedTeleOp extends BaseTeleOp {
+    public RedTeleOp(BioBuzzRobot robot) {
         super(robot, Alliance.RED);
     }
 }
