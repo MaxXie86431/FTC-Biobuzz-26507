@@ -10,8 +10,8 @@ import dev.nextftc.robot.Mechanism;
 
 @Configurable
 public class Blocker implements Mechanism {
-    public static double upPos = 0.8;
-    public static double downPos = 0.55;
+    public static double upPos = 0.6;
+    public static double downPos = 0.56;
     NextServo servo = new NextServo(RobotController.expansionHub(), 1, 0.01, NextMotor.Direction.REVERSE);
     private boolean opened = false;
 
