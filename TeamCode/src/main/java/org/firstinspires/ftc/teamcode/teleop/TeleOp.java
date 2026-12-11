@@ -76,10 +76,6 @@ public abstract class TeleOp extends NextOpMode{
         // Blocker
         gp1.b().onTrue(robot.getBlocker().toggle());
 
-        // Hood Adjustment
-        gp1.y().onTrue(robot.getHood().moveServoUp());
-        gp1.x().onTrue(robot.getHood().moveServoDown());
-
         // Padding Adjustments
         gp1.dpadUp().onTrue(robot.getFlywheel().increasePadding());
         gp1.dpadDown().onTrue(robot.getFlywheel().decreasePadding());
@@ -92,17 +88,13 @@ public abstract class TeleOp extends NextOpMode{
         poseTracker.update();
         PoseTracker.saveLastPose(poseTracker.getPosition());
         double distance = poseTracker.distanceToGoal(alliance);
-        double[] launch = robot.calculateLaunch(distance);
         telemetry.addData("Launcher Motor Power", robot.getFlywheel().getPower());
         telemetry.addData("Launcher Voltage", robot.getFlywheel().getVoltage());
-        //telemetry.addData("Servo Launcher Angle", robot.getFlywheel().getServoAngle());
         telemetry.addData("Flywheel RPM", robot.getFlywheel().flywheel.getEncoderVelocity().into(RotationsPerMinute));
         telemetry.addData("Pose", "x: %.1f, y: %.1f, h: %.1f°", poseTracker.getX(), poseTracker.getY(), Math.toDegrees(poseTracker.getHeading()));
         telemetry.addData("Distance from Goal", "%.1f in", distance);
         telemetry.addData("RPM Padding", Flywheel.padding);
         telemetry.addData("Target RPM", Flywheel.getManualTargetRPM());
-        telemetry.addData("Calculated Hood Position", "%.2f", launch[1]);
-        telemetry.addData("Servo Position", robot.getHood().getServoAngle());
         telemetry.update();
     }
 

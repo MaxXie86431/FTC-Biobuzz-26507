@@ -15,6 +15,8 @@ import static dev.nextftc.units.Units.Volts;
 
 @Configurable
 public class Flywheel implements Mechanism {
+    public static final int MOTOR_PORT = 2; // Placeholder Expansion Hub port until wiring is finalized.
+    public static final int ENCODER_TICKS_PER_REVOLUTION = 28;
     private static final double VOLTAGE = 12.0;
 
     public static double kS = 0.1;
@@ -31,15 +33,12 @@ public class Flywheel implements Mechanism {
     public static double backgroundPower = 0.4;
 
     public final NextMotor flywheel =
-            new NextMotor(RobotController.expansionHub(), 1, Degrees.of(360.0 / 28.0));
-    public final NextMotor flywheel2 =
-            new NextMotor(RobotController.expansionHub(), 3, Degrees.of(360.0 / 28.0));
+            new NextMotor(RobotController.expansionHub(), MOTOR_PORT,
+                    Degrees.of(360.0 / ENCODER_TICKS_PER_REVOLUTION));
 
     public Flywheel() {
         flywheel.setDirection(NextMotor.Direction.REVERSE);
         flywheel.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
-        flywheel2.setDirection(NextMotor.Direction.REVERSE);
-        flywheel2.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
         applyPIDGains();
     }
 
@@ -50,13 +49,6 @@ public class Flywheel implements Mechanism {
 
     private void applyPIDGains() {
         flywheel.getVelocityConstants()
-                .withS(kS)
-                .withV(kV)
-                .withA(kA)
-                .withP(kP)
-                .withI(kI)
-                .withD(kD);
-        flywheel2.getVelocityConstants()
                 .withS(kS)
                 .withV(kV)
                 .withA(kA)
@@ -80,22 +72,18 @@ public class Flywheel implements Mechanism {
     public Command rollOut() {
         return infinite(() -> {
                     flywheel.setVoltage(Volts.of(power * VOLTAGE));
-                    flywheel2.setVoltage(Volts.of(power * VOLTAGE));
                 })
                 .setEnd(condition -> {
                     flywheel.setVoltage(Volts.of(0.0));
-                    flywheel2.setVoltage(Volts.of(0.0));
                 });
     }
 
     public Command rollIn() {
         return infinite(() -> {
             flywheel.setVoltage(Volts.of(-power * VOLTAGE));
-            flywheel2.setVoltage(Volts.of(-power * VOLTAGE));
         })
                 .setEnd(condition -> {
                     flywheel.setVoltage(Volts.of(0.0));
-                    flywheel2.setVoltage(Volts.of(0.0));
                 });
     }
 
@@ -118,10 +106,8 @@ public class Flywheel implements Mechanism {
     public Command setVoltage(double volts) {
         return infinite(() -> {
             flywheel.setVoltage(Volts.of(volts));
-            flywheel2.setVoltage(Volts.of(volts));
         }).setEnd(condition -> {
             flywheel.setVoltage(Volts.of(0.0));
-            flywheel2.setVoltage(Volts.of(0.0));
         });
     }
 
@@ -129,17 +115,14 @@ public class Flywheel implements Mechanism {
         return infinite(() -> {
             double targetRPM = rpm.getAsDouble();
             flywheel.setVelocitySetpoint(RotationsPerMinute.of(targetRPM));
-            flywheel2.setVelocitySetpoint(RotationsPerMinute.of(targetRPM));
         }).setEnd(condition -> {
-            flywheel.setVoltage(Volts.of(0));//backgroundPower*VOLTAGE));
-            flywheel2.setVoltage(Volts.of(0));//backgroundPower*VOLTAGE));
+            flywheel.setVoltage(Volts.of(0));
         });
     }
 
     public Command stop() {
         return instant(() -> {
             flywheel.setVoltage(Volts.of(0));
-            flywheel2.setVoltage(Volts.of(0));
         });
     }
 }

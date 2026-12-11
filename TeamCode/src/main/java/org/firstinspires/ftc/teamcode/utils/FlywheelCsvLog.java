@@ -30,7 +30,7 @@ public final class FlywheelCsvLog implements Closeable {
                 new FileOutputStream(file), StandardCharsets.UTF_8));
         try {
             writer.write("elapsed_s,hub_voltage_v,motor_enabled,power_setting,requested_voltage_v,"
-                    + "commanded_duty_cycle,estimated_motor_voltage_v,motor_1_rpm,motor_2_rpm,hood_position\n");
+                    + "commanded_duty_cycle,estimated_motor_voltage_v,motor_1_rpm\n");
             writer.flush();
         } catch (IOException e) {
             try {
@@ -43,11 +43,10 @@ public final class FlywheelCsvLog implements Closeable {
     }
 
     public void sample(double elapsedSeconds, double hubVoltage, boolean enabled, double powerSetting,
-                       double requestedVoltage, double dutyCycle, double rpm1, double rpm2,
-                       double hoodPosition) throws IOException {
-        writer.write(String.format(Locale.US, "%.3f,%.4f,%d,%.4f,%.4f,%.4f,%.4f,%.2f,%.2f,%.4f\n",
+                       double requestedVoltage, double dutyCycle, double rpm) throws IOException {
+        writer.write(String.format(Locale.US, "%.3f,%.4f,%d,%.4f,%.4f,%.4f,%.4f,%.2f\n",
                 elapsedSeconds, hubVoltage, enabled ? 1 : 0, powerSetting, requestedVoltage,
-                dutyCycle, hubVoltage * dutyCycle, rpm1, rpm2, hoodPosition));
+                dutyCycle, hubVoltage * dutyCycle, rpm));
         samples++;
         if (elapsedSeconds - lastFlushSeconds >= 1.0) {
             writer.flush();
