@@ -67,11 +67,9 @@ public abstract class TeleOp extends NextOpMode{
         gp1.leftBumper().whileTrue(robot.outTake());
 
         // Shooting
-        gp1.rightTrigger().isOver(0.2).whileTrue(robot.manualShot(Robot.teleCharge));
+        gp1.rightTrigger().isOver(0.2).or(gp1.a())
+                .whileTrue(robot.manualShot(Robot.teleCharge));
         gp1.rightBumper().whileTrue(robot.eject());
-
-        // Stop Flywheel
-        gp1.a().whileTrue(robot.getFlywheel().stop());
 
         // Blocker
         gp1.b().onTrue(robot.getBlocker().toggle());
