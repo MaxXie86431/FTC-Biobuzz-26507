@@ -66,11 +66,8 @@ public abstract class TeleOp extends NextOpMode{
         gp1.leftTrigger().isOver(0.2).whileTrue(robot.intake());
         gp1.leftBumper().whileTrue(robot.outTake());
 
-        // Shooting: hood follows the lookup table based on distance to goal
-        gp1.rightTrigger().isOver(0.2).whileTrue(robot.calculatedShot(
-                () -> Flywheel.manualRPM + Flywheel.padding,
-                () -> robot.calculateLaunch(poseTracker.distanceToGoal(alliance))[1]
-        ));
+        // Shooting
+        gp1.rightTrigger().isOver(0.2).whileTrue(robot.manualShot(Robot.teleCharge));
         gp1.rightBumper().whileTrue(robot.eject());
 
         // Stop Flywheel
@@ -103,7 +100,7 @@ public abstract class TeleOp extends NextOpMode{
         telemetry.addData("Pose", "x: %.1f, y: %.1f, h: %.1f°", poseTracker.getX(), poseTracker.getY(), Math.toDegrees(poseTracker.getHeading()));
         telemetry.addData("Distance from Goal", "%.1f in", distance);
         telemetry.addData("RPM Padding", Flywheel.padding);
-        telemetry.addData("Target RPM", "%.1f", launch[0]);
+        telemetry.addData("Target RPM", Flywheel.getManualTargetRPM());
         telemetry.addData("Calculated Hood Position", "%.2f", launch[1]);
         telemetry.addData("Servo Position", robot.getHood().getServoAngle());
         telemetry.update();

@@ -109,7 +109,7 @@ public class Robot implements NextRobot {
                 loop(
                         lazy(() -> hood.setPosition(Hood.servoLaunchPosition)).requiring(hood)
                 ),
-                flywheel.setRPM(() -> Flywheel.manualRPM + Flywheel.padding),
+                flywheel.setRPM(Flywheel::getManualTargetRPM),
                 sequential(
                         parallel(
                                 waitMs(Robot.teleCharge),
@@ -127,7 +127,7 @@ public class Robot implements NextRobot {
                 loop(
                         lazy(() -> hood.setPosition(Hood.servoLaunchPosition)).requiring(hood)
                 ),
-                flywheel.setRPM(() -> Flywheel.manualRPM + Flywheel.padding),
+                flywheel.setRPM(Flywheel::getManualTargetRPM),
                 sequential(
                         parallel(
                                 waitMs(Robot.teleCharge),

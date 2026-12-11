@@ -73,6 +73,10 @@ public class Flywheel implements Mechanism {
         return power*VOLTAGE;
     }
 
+    public static int getManualTargetRPM() {
+        return manualRPM + padding;
+    }
+
     public Command rollOut() {
         return infinite(() -> {
                     flywheel.setVoltage(Volts.of(power * VOLTAGE));
