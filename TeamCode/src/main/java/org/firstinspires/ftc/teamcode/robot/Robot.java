@@ -19,6 +19,7 @@ import dev.nextftc.robot.NextRobot;
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.Flywheel;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.mechanisms.Intermediate;
 import org.firstinspires.ftc.teamcode.mechanisms.Blocker;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -28,6 +29,7 @@ public class Robot implements NextRobot {
 
     private final Drivetrain drivetrain = new Drivetrain();
     private final Intake intake = new Intake();
+    private final Intermediate intermediate = new Intermediate();
     private final Flywheel flywheel = new Flywheel();
     private final Blocker blocker = new Blocker();
     public static int teleCharge = 1000;
@@ -53,6 +55,10 @@ public class Robot implements NextRobot {
         return intake;
     }
 
+    public Intermediate getIntermediate() {
+        return intermediate;
+    }
+
     public Blocker getBlocker() {
         return blocker;
     }
@@ -61,11 +67,11 @@ public class Robot implements NextRobot {
 
     // ==================== Multi-Mechanism Actions ====================
     public Command intake() {
-        return intake.inward();
+        return parallel(intake.inward(), intermediate.inward());
     }
 
     public Command outTake() {
-        return intake.outward();
+        return parallel(intake.outward(), intermediate.outward());
     }
 
     public Command legacyManualShot() {
@@ -90,11 +96,11 @@ public class Robot implements NextRobot {
                 sequential(
                         parallel(
                                 waitMs(teleCharge),
-                                intake.outward().raceWith(waitMs(reverseTime))
+                                intermediate.outward().raceWith(waitMs(reverseTime))
                         ),
                         blocker.open(),
                         waitMs(servoWait),
-                        intake.inward()
+                        parallel(intake.inward(), intermediate.inward())
                 )
         ).with(onInterrupt(() -> blocker.close().start()));
     }
@@ -103,7 +109,7 @@ public class Robot implements NextRobot {
         return sequential(
                 blocker.open(),
                 waitMs(servoWait),
-                parallel(flywheel.rollIn(), intake.outward())
+                parallel(flywheel.rollIn(), intermediate.outward())
         ).with(onInterrupt(() -> blocker.close().start()));
     }
 
@@ -116,6 +122,6 @@ public class Robot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(drivetrain, intake, flywheel, blocker);
+        return Set.of(drivetrain, intake, intermediate, flywheel, blocker);
     }
 }
