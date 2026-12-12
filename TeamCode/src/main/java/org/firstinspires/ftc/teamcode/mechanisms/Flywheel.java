@@ -32,6 +32,8 @@ public class Flywheel implements Mechanism {
     public static double power = 0.7;
     public static double backgroundPower = 0.4;
 
+    private boolean backgroundEnabled;
+
     public final NextMotor flywheel =
             new NextMotor(RobotController.expansionHub(), MOTOR_PORT,
                     Degrees.of(360.0 / ENCODER_TICKS_PER_REVOLUTION));
@@ -45,6 +47,16 @@ public class Flywheel implements Mechanism {
     @Override
     public void periodic() {
         applyPIDGains();
+    }
+
+    @Override
+    public Command getDefaultCommand() {
+        return infinite(() -> flywheel.setVoltage(Volts.of(backgroundEnabled ? backgroundPower * VOLTAGE : 0.0)))
+                .setEnd(condition -> flywheel.setVoltage(Volts.of(0.0)));
+    }
+
+    public Command setBackgroundEnabled(boolean enabled) {
+        return Commands.instant(() -> backgroundEnabled = enabled);
     }
 
     private void applyPIDGains() {
@@ -122,6 +134,7 @@ public class Flywheel implements Mechanism {
 
     public Command stop() {
         return instant(() -> {
+            backgroundEnabled = false;
             flywheel.setVoltage(Volts.of(0));
         });
     }
