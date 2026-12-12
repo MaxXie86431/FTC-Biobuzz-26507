@@ -12,7 +12,7 @@ import dev.nextftc.robot.Mechanism;
 public class Blocker implements Mechanism {
     public static double upPos = 0.6;
     public static double downPos = 0.56;
-    NextServo servo = new NextServo(RobotController.expansionHub(), 1, 0.01, NextMotor.Direction.REVERSE);
+    NextServo servo = new NextServo(RobotController.expansionHub(), 0, 0.01, NextMotor.Direction.REVERSE);
     private boolean opened = false;
 
     public Command open() {

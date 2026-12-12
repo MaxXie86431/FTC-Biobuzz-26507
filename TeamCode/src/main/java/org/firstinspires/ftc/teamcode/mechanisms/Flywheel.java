@@ -39,7 +39,7 @@ public class Flywheel implements Mechanism {
                     Degrees.of(360.0 / ENCODER_TICKS_PER_REVOLUTION));
 
     public Flywheel() {
-        flywheel.setDirection(NextMotor.Direction.REVERSE);
+        flywheel.setDirection(NextMotor.Direction.FORWARD);
         flywheel.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
         applyPIDGains();
     }

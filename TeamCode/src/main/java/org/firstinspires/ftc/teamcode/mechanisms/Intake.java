@@ -11,8 +11,8 @@ import dev.nextftc.hardware.RobotController;
 public class Intake implements Mechanism {
 
     private final NextMotor intakeMotor = new NextMotor(RobotController.expansionHub(), 0);
-    public static double intakeValue = 0.6;
-    public static double outtakeValue = -0.3;
+    public static double intakeValue = -0.3;
+    public static double outtakeValue = 0.3;
 
     public Command inward() {
         return Command.build()
