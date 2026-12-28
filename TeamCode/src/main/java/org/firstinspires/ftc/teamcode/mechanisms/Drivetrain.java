@@ -14,7 +14,7 @@ public class Drivetrain implements Mechanism{
 
     }
 
-    public NextMotor frontLeft = new NextMotor(RobotController.controlHub(), 2);
+    public NextMotor frontLeft = new NextMotor(RobotController.expansionHub(), 1);
     public NextMotor frontRight = new NextMotor(RobotController.controlHub(), 1);
     public NextMotor backLeft = new NextMotor(RobotController.controlHub(), 3);
     public NextMotor backRight = new NextMotor(RobotController.controlHub(), 0);

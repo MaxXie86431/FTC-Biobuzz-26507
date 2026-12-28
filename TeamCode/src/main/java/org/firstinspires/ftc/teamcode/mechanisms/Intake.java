@@ -17,7 +17,7 @@ public class Intake implements Mechanism {
 
     private void setThrottle(double throttle) {
         intakeLeft.setThrottle(throttle);
-        intakeRight.setThrottle(throttle);
+        intakeRight.setThrottle(-throttle);
     }
 
     public Command inward() {
