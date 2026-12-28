@@ -15,7 +15,7 @@ import static dev.nextftc.units.Units.Volts;
 
 @Configurable
 public class Flywheel implements Mechanism {
-    public static final int MOTOR_PORT = 2; // Placeholder Expansion Hub port until wiring is finalized.
+    public static final int MOTOR_PORT = 1; // Placeholder Expansion Hub port until wiring is finalized.
     public static final int ENCODER_TICKS_PER_REVOLUTION = 28;
     private static final double VOLTAGE = 12.0;
 
@@ -35,7 +35,7 @@ public class Flywheel implements Mechanism {
     private boolean backgroundEnabled;
 
     public final NextMotor flywheel =
-            new NextMotor(RobotController.expansionHub(), MOTOR_PORT,
+            new NextMotor(RobotController.controlHub(), MOTOR_PORT,
                     Degrees.of(360.0 / ENCODER_TICKS_PER_REVOLUTION));
 
     public Flywheel() {
