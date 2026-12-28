@@ -122,42 +122,6 @@ public class Robot implements NextRobot {
         ).with(onInterrupt(() -> blocker.close().start()));
     }
 
-    public Command manualShotCopy(int charge) {
-        return parallel(
-                loop(
-                        lazy(() -> hood.setPosition(Hood.servoLaunchPosition)).requiring(hood)
-                ),
-                flywheel.setRPM(Flywheel::getManualTargetRPM),
-                sequential(
-                        parallel(
-                                waitMs(Robot.teleCharge),
-                                intermediate.outward().raceWith(waitMs(reverseTime))
-                        ),
-                        blocker.open(),
-                        waitMs(servoWait),
-                        parallel(intake.inward(), intermediate.inward())
-                )
-        ).with(onInterrupt(() -> blocker.close().start()));
-    }
-
-    public Command cornerShot() {
-        return parallel(
-                loop(
-                        lazy(() -> hood.setPosition(Hood.cornerLaunchPosition)).requiring(hood)
-                ),
-                flywheel.setRPM(() -> Flywheel.cornerRPM + Flywheel.padding),
-                sequential(
-                        parallel(
-                                waitMs(teleCharge),
-                                intermediate.outward().raceWith(waitMs(reverseTime))
-                        ),
-                        blocker.open(),
-                        waitMs(servoWait),
-                        parallel(intake.inward(), intermediate.inward())
-                )
-        ).with(onInterrupt(() -> blocker.close().start()));
-    }
-
     public Command calculatedShot(DoubleSupplier rpm, DoubleSupplier servolaunchPos) {
         return parallel(
                 loop(

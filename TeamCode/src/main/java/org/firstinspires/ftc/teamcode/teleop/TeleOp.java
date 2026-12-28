@@ -67,11 +67,13 @@ public abstract class TeleOp extends NextOpMode{
         gp1.leftBumper().whileTrue(robot.outTake());
 
         // Shooting
-        gp1.rightTrigger().isOver(0.2).whileTrue(robot.manualShot(Robot.teleCharge));
+        gp1.rightTrigger().isOver(0.2)
+                .whileTrue(robot.manualShot(Robot.teleCharge))
+                .onFalse(robot.getFlywheel().enableBackground());
         gp1.rightBumper().whileTrue(robot.eject());
 
-        // Stop Flywheel
-        gp1.a().whileTrue(robot.getFlywheel().stop());
+        // Reverse Intermediate
+        gp1.a().whileTrue(robot.getIntermediate().outward());
 
         // Blocker
         gp1.b().onTrue(robot.getBlocker().toggle());
@@ -83,8 +85,6 @@ public abstract class TeleOp extends NextOpMode{
         // Padding Adjustments
         gp1.dpadUp().onTrue(robot.getFlywheel().increasePadding());
         gp1.dpadDown().onTrue(robot.getFlywheel().decreasePadding());
-        gp1.dpadLeft().onTrue(robot.getFlywheel().decreasePower());
-        gp1.dpadRight().onTrue(robot.getFlywheel().increasePower());
     }
 
     @Override

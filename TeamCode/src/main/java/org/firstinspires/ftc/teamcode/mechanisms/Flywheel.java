@@ -30,6 +30,8 @@ public class Flywheel implements Mechanism {
     public static double power = 0.7;
     public static double backgroundPower = 0.4;
 
+    private boolean backgroundEnabled;
+
     public final NextMotor flywheel =
             new NextMotor(RobotController.expansionHub(), 1, Degrees.of(360.0 / 28.0));
     public final NextMotor flywheel2 =
@@ -46,6 +48,17 @@ public class Flywheel implements Mechanism {
     @Override
     public void periodic() {
         applyPIDGains();
+    }
+
+    @Override
+    public Command getDefaultCommand() {
+        // NextFTC reuses this mechanism when a new OpMode starts.
+        backgroundEnabled = false;
+        return setVoltage(() -> backgroundEnabled ? backgroundPower * VOLTAGE : 0.0);
+    }
+
+    public Command enableBackground() {
+        return Commands.instant(() -> backgroundEnabled = true);
     }
 
     private void applyPIDGains() {
@@ -99,14 +112,6 @@ public class Flywheel implements Mechanism {
                 });
     }
 
-    public Command increasePower() {
-        return Commands.instant(() -> power = Math.min(1.0, power + 0.01));
-    }
-
-    public Command decreasePower() {
-        return Commands.instant(() -> power = Math.max(0.0, power - 0.01));
-    }
-
     public Command increasePadding() {
         return Commands.instant(() -> padding += paddingStep);
     }
@@ -116,9 +121,14 @@ public class Flywheel implements Mechanism {
     }
 
     public Command setVoltage(double volts) {
+        return setVoltage(() -> volts);
+    }
+
+    private Command setVoltage(DoubleSupplier volts) {
         return infinite(() -> {
-            flywheel.setVoltage(Volts.of(volts));
-            flywheel2.setVoltage(Volts.of(volts));
+            double targetVoltage = volts.getAsDouble();
+            flywheel.setVoltage(Volts.of(targetVoltage));
+            flywheel2.setVoltage(Volts.of(targetVoltage));
         }).setEnd(condition -> {
             flywheel.setVoltage(Volts.of(0.0));
             flywheel2.setVoltage(Volts.of(0.0));
@@ -131,13 +141,14 @@ public class Flywheel implements Mechanism {
             flywheel.setVelocitySetpoint(RotationsPerMinute.of(targetRPM));
             flywheel2.setVelocitySetpoint(RotationsPerMinute.of(targetRPM));
         }).setEnd(condition -> {
-            flywheel.setVoltage(Volts.of(0));//backgroundPower*VOLTAGE));
-            flywheel2.setVoltage(Volts.of(0));//backgroundPower*VOLTAGE));
+            flywheel.setVoltage(Volts.of(0));
+            flywheel2.setVoltage(Volts.of(0));
         });
     }
 
     public Command stop() {
         return instant(() -> {
+            backgroundEnabled = false;
             flywheel.setVoltage(Volts.of(0));
             flywheel2.setVoltage(Volts.of(0));
         });
