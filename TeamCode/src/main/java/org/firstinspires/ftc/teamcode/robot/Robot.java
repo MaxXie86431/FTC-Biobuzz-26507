@@ -20,6 +20,8 @@ import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.Flywheel;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Blocker;
+import org.firstinspires.ftc.teamcode.mechanisms.LimelightCamera;
+import org.firstinspires.ftc.teamcode.mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Configurable
@@ -30,6 +32,8 @@ public class Robot implements NextRobot {
     private final Intake intake = new Intake();
     private final Flywheel flywheel = new Flywheel();
     private final Blocker blocker = new Blocker();
+    private final Turret turret = new Turret();
+    private final LimelightCamera limelight = new LimelightCamera();
     public static int teleCharge = 1000;
     public static int autoCharge = 2000;
     public static double servoWait = 500;
@@ -55,6 +59,14 @@ public class Robot implements NextRobot {
 
     public Blocker getBlocker() {
         return blocker;
+    }
+
+    public Turret getTurret() {
+        return turret;
+    }
+
+    public LimelightCamera getLimelight() {
+        return limelight;
     }
 
     public Flywheel getFlywheel(){ return flywheel; }
@@ -113,6 +125,6 @@ public class Robot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(drivetrain, intake, flywheel, blocker);
+        return Set.of(drivetrain, intake, flywheel, blocker, turret, limelight);
     }
 }

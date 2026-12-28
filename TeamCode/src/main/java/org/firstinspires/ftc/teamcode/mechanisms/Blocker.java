@@ -10,21 +10,25 @@ import dev.nextftc.robot.Mechanism;
 
 @Configurable
 public class Blocker implements Mechanism {
-    public static double upPos = 0.6;
-    public static double downPos = 0.56;
-    NextServo servo = new NextServo(RobotController.expansionHub(), 0, 0.01, NextMotor.Direction.REVERSE);
+    public static double openPos = 0.5;
+    public static double closePos = 0;
+    NextServo servo = new NextServo(RobotController.expansionHub(), 5, 0.01, NextMotor.Direction.REVERSE);
     private boolean opened = false;
+
+    public double getPosition() {
+        return servo.getPosition();
+    }
 
     public Command open() {
         return instant(() -> {
-            servo.setPosition(upPos);
+            servo.setPosition(openPos);
             opened = true;
         });
     }
 
     public Command close() {
         return instant(() -> {
-            servo.setPosition(downPos);
+            servo.setPosition(closePos);
             opened = false;
         });
     }
@@ -32,7 +36,7 @@ public class Blocker implements Mechanism {
     public Command toggle() {
         return instant(() -> {
             opened = !opened;
-            servo.setPosition(opened ? upPos : downPos);
+            servo.setPosition(opened ? openPos : closePos);
         });
     }
 

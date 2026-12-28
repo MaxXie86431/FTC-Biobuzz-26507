@@ -48,6 +48,7 @@ public abstract class TeleOp extends NextOpMode{
 
     @Override
     public void start() {
+        robot.getTurret().center();
         follower.setPose(PoseTracker.getLastPose());
         Trigger.Companion.getDefaultEventLoop().clear();
 
@@ -79,12 +80,15 @@ public abstract class TeleOp extends NextOpMode{
         // Padding Adjustments
         gp1.dpadUp().onTrue(robot.getFlywheel().increasePadding());
         gp1.dpadDown().onTrue(robot.getFlywheel().decreasePadding());
-        gp1.dpadLeft().onTrue(robot.getFlywheel().decreasePower());
-        gp1.dpadRight().onTrue(robot.getFlywheel().increasePower());
+        gp2.dpadLeft().onTrue(robot.getFlywheel().decreasePower());
+        gp2.dpadRight().onTrue(robot.getFlywheel().increasePower());
+
+        robot.getLimelight().start();
     }
 
     @Override
     public void periodic() {
+        robot.getTurret().move(gamepad1.dpad_left, gamepad1.dpad_right);
         poseTracker.update();
         PoseTracker.saveLastPose(poseTracker.getPosition());
         double distance = poseTracker.distanceToGoal(alliance);
@@ -95,11 +99,15 @@ public abstract class TeleOp extends NextOpMode{
         telemetry.addData("Distance from Goal", "%.1f in", distance);
         telemetry.addData("RPM Padding", Flywheel.padding);
         telemetry.addData("Target RPM", Flywheel.getManualTargetRPM());
+        telemetry.addData("Blocker Position Command", "%.3f", robot.getBlocker().getPosition());
+        telemetry.addData("Turret Position Command", "%.3f", robot.getTurret().getPosition());
+        telemetry.addData("Limelight AprilTag IDs", robot.getLimelight().getVisibleTagIds());
         telemetry.update();
     }
 
     @Override
     public void end() {
+        robot.getLimelight().stop();
         poseTracker.update();
         PoseTracker.saveLastPose(poseTracker.getPosition());
         initialized = false;
