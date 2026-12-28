@@ -12,7 +12,6 @@ public class Drivetrain implements Mechanism {
     public Drivetrain(){
         backLeft.setDirection(NextMotor.Direction.REVERSE);
         backRight.setDirection(NextMotor.Direction.REVERSE);
-        frontRight.setDirection(NextMotor.Direction.REVERSE);
     }
 
     public NextMotor frontLeft = new NextMotor(RobotController.expansionHub(), 1);
