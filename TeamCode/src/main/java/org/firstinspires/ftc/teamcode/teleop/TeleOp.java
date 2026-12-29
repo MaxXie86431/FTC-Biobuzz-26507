@@ -19,6 +19,8 @@ import org.firstinspires.ftc.teamcode.utils.PoseTracker;
 
 @Configurable
 public abstract class TeleOp extends NextOpMode{
+    private static final double SHOOT_TRIGGER_THRESHOLD = 0.2;
+
     private final Robot robot;
     private final Alliance alliance;
     private final PoseTracker poseTracker;
@@ -69,8 +71,8 @@ public abstract class TeleOp extends NextOpMode{
         gp1.leftBumper().whileTrue(robot.outTake());
 
         // Shooting
-        gp1.rightTrigger().isOver(0.2)
-                .whileTrue(robot.manualShot(Robot.teleCharge))
+        gp1.rightTrigger().isOver(SHOOT_TRIGGER_THRESHOLD)
+                .whileTrue(robot.aimedShot(alliance))
                 .onFalse(robot.getFlywheel().setBackgroundEnabled(true));
         gp1.a().onTrue(robot.getFlywheel().setBackgroundEnabled(false));
         gp1.rightBumper().whileTrue(robot.eject());
@@ -87,7 +89,8 @@ public abstract class TeleOp extends NextOpMode{
 
     @Override
     public void periodic() {
-        robot.getTurret().move(gamepad1.dpad_left, gamepad1.dpad_right);
+        boolean manualTurret = gamepad1.right_trigger <= SHOOT_TRIGGER_THRESHOLD;
+        robot.getTurret().move(manualTurret && gamepad1.dpad_left, manualTurret && gamepad1.dpad_right);
         poseTracker.update();
         PoseTracker.saveLastPose(poseTracker.getPosition());
         double distance = poseTracker.distanceToGoal(alliance);

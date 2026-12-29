@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Blocker;
 import org.firstinspires.ftc.teamcode.mechanisms.LimelightCamera;
 import org.firstinspires.ftc.teamcode.mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.utils.Alliance;
 
 @Configurable
 public class Robot implements NextRobot {
@@ -88,12 +89,11 @@ public class Robot implements NextRobot {
         return shoot(flywheel.setRPM(Flywheel::getManualTargetRPM));
     }
 
-    public Command manualShotCopy(int charge) {
-        return manualShot(charge);
-    }
-
-    public Command cornerShot() {
-        return shoot(flywheel.setRPM(() -> Flywheel.cornerRPM + Flywheel.padding));
+    public Command aimedShot(Alliance alliance) {
+        return parallel(
+                manualShot(teleCharge),
+                turret.infinite(() -> turret.setPosition(turret.positionForGoal(follower.pose(), alliance)))
+        );
     }
 
     private Command shoot(Command spinFlywheel) {

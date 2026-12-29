@@ -25,10 +25,9 @@ public class Flywheel implements Mechanism {
     public static double kP = 0.001;
     public static double kI = 0.0;
     public static double kD = 0.0;
-    public static int manualRPM = 2700;
-    public static int cornerRPM = 2800;
+    public static int manualRPM = 3000;
     public static int padding = 0;
-    public static int paddingStep = 10;
+    public static int paddingStep = 50;
     public static double power = 0.7;
     public static double backgroundPower = 0.4;
 

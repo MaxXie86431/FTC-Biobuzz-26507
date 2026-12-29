@@ -8,7 +8,6 @@ import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.auto.pathing.poses.HiveDownPoses;
 import org.firstinspires.ftc.teamcode.utils.Alliance;
-import org.firstinspires.ftc.teamcode.utils.PoseTracker;
 
 public class HiveDownPaths {
     private PoseFactory allianceFactory;
@@ -24,29 +23,30 @@ public class HiveDownPaths {
         else {
             allianceFactory = HiveDownPoses.factory;
         }
-        initPoses(alliance);
+        initPoses();
     }
 
     private Pose assign(Pose pose) {
         return allianceFactory.of(pose.x(), pose.y(), Math.toDegrees(pose.heading()));
     }
-    private void initPoses(Alliance alliance) {
+    private void initPoses() {
         startPose = assign(HiveDownPoses.startPose);
-        launchPose = PoseTracker.closerToGoal(startPose, alliance, 2.0);
+        launchPose = assign(HiveDownPoses.launchPose);
         intermediatePose = assign(HiveDownPoses.intermediatePose);
         endPose = assign(HiveDownPoses.endPose);
     }
 
+    // Pedro 3.0.0's linear headings use remaining path fraction, so pass the end heading first.
     public Path launchPath() {
-        return line(startPose, launchPose).linear(startPose, launchPose);
+        return line(startPose, launchPose).linear(launchPose, startPose);
     }
 
     public Path startPath() {
-        return line(launchPose, intermediatePose).linear(launchPose, intermediatePose);
+        return line(launchPose, intermediatePose).linear(intermediatePose, launchPose);
     }
 
     public Path endPath() {
-        return line(intermediatePose, endPose).linear(intermediatePose, endPose);
+        return line(intermediatePose, endPose).linear(endPose, intermediatePose);
     }
 
     public Pose getStartPose() {

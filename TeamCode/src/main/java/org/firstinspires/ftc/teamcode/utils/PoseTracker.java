@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.pedropathing.math.Vector2D;
 
 public class PoseTracker {
 
@@ -40,44 +41,22 @@ public class PoseTracker {
         return follower.pose().heading();
     }
 
-    // goal centers (inches): red goals at (58, 48.5) and (58, 93), blue goals at (83.5, 48.5) and (83.5, 93)
+    // Goal centers in the Pedro field coordinate frame, in inches.
     private static final double RED_GOAL_X = 56.5;
     private static final double BLUE_GOAL_X = 85;
     private static final double NEAR_GOAL_Y = 58.75;
     private static final double FAR_GOAL_Y = 82.75;
 
-    public static Pose closerToGoal(Pose pose, Alliance alliance, double distance) {
+    public static Vector2D nearestGoal(Pose pose, Alliance alliance) {
         double goalX = alliance == Alliance.RED ? RED_GOAL_X : BLUE_GOAL_X;
-        double nearDistance = distance(pose.x(), pose.y(), goalX, NEAR_GOAL_Y);
-        double farDistance = distance(pose.x(), pose.y(), goalX, FAR_GOAL_Y);
-        double goalY = nearDistance <= farDistance ? NEAR_GOAL_Y : FAR_GOAL_Y;
-        double goalDistance = Math.min(nearDistance, farDistance);
-        if (goalDistance == 0.0) {
-            return pose;
-        }
-        double scale = Math.min(distance, goalDistance) / goalDistance;
-        return new Pose(
-                pose.x() + (goalX - pose.x()) * scale,
-                pose.y() + (goalY - pose.y()) * scale,
-                pose.heading()
-        );
+        double nearYDistance = Math.abs(NEAR_GOAL_Y - pose.y());
+        double farYDistance = Math.abs(FAR_GOAL_Y - pose.y());
+        return Vector2D.cartesian(goalX, nearYDistance <= farYDistance ? NEAR_GOAL_Y : FAR_GOAL_Y);
     }
 
     // shortest distance from the robot to the closest goal of the given alliance
     public double distanceToGoal(Alliance alliance) {
-        double goalX;
-        if (alliance == Alliance.RED) {
-            goalX = RED_GOAL_X;
-        } else {
-            goalX = BLUE_GOAL_X;
-        }
-        double distanceToNear = distance(getX(), getY(), goalX, NEAR_GOAL_Y);
-        double distanceToFar = distance(getX(), getY(), goalX, FAR_GOAL_Y);
-        return Math.min(distanceToNear, distanceToFar);
-    }
-    private static double distance(double x1, double y1, double x2, double y2) {
-        double dx = x2 - x1;
-        double dy = y2 - y1;
-        return Math.sqrt(dx * dx + dy * dy);
+        Pose pose = getPosition();
+        return nearestGoal(pose, alliance).distance(pose.toVector2D());
     }
 }
