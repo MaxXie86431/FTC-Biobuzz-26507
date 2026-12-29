@@ -39,6 +39,7 @@ public class HiveDownRedAuto extends NextOpMode {
 
     @Override
     public void start() {
+        robot.getFlywheel().stop().start();
         schedule(routines.autoPathSimplified());
     }
 

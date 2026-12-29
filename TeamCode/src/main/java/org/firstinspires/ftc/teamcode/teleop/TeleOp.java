@@ -48,7 +48,8 @@ public abstract class TeleOp extends NextOpMode{
 
     @Override
     public void start() {
-        robot.getTurret().center();
+        robot.getFlywheel().stop().start();
+        robot.getTurret().start();
         follower.setPose(PoseTracker.getLastPose());
         Trigger.Companion.getDefaultEventLoop().clear();
 
@@ -80,8 +81,6 @@ public abstract class TeleOp extends NextOpMode{
         // Padding Adjustments
         gp1.dpadUp().onTrue(robot.getFlywheel().increasePadding());
         gp1.dpadDown().onTrue(robot.getFlywheel().decreasePadding());
-        gp2.dpadLeft().onTrue(robot.getFlywheel().decreasePower());
-        gp2.dpadRight().onTrue(robot.getFlywheel().increasePower());
 
         robot.getLimelight().start();
     }

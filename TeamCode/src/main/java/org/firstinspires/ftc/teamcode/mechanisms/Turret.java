@@ -12,14 +12,20 @@ import dev.nextftc.robot.Mechanism;
 public class Turret implements Mechanism {
     public static double minPosition = 0;
     public static double maxPosition = 1;
-    public static double centerPosition = 0.75;
+    public static double centerPosition = 0.5;
     public static double positionsPerSecond = 1;
 
-    private final NextServo servo = new NextServo(RobotController.controlHub(), 5, 0.001);
+    private final NextServo servo;
     private final ElapsedTime moveTimer = new ElapsedTime();
     private double targetPosition;
 
-    public void center() {
+    public Turret() {
+        servo = new NextServo(RobotController.controlHub(), 5, 0.001);
+    }
+
+    public void start() {
+        // The FTC SDK restores the hub's default PWM range between OpModes.
+        servo.setPwmRange(500, 2500);
         setPosition(centerPosition);
         moveTimer.reset();
     }
@@ -30,7 +36,7 @@ public class Turret implements Mechanism {
         moveTimer.reset();
         if (left != right) {
             double step = positionsPerSecond * elapsedSeconds;
-            setPosition(targetPosition + (left ? -step : step));
+            setPosition(targetPosition + (left ? step : -step));
         }
     }
 

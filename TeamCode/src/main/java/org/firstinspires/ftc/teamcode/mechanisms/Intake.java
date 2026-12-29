@@ -12,8 +12,8 @@ public class Intake implements Mechanism {
 
     private final NextMotor intakeLeft = new NextMotor(RobotController.expansionHub(), 0);
     private final NextMotor intakeRight = new NextMotor(RobotController.expansionHub(), 3);
-    public static double intakeValue = -1.0;
-    public static double outtakeValue = 0.3;
+    public static double intakeValue = -0.8;
+    public static double outtakeValue = 0.8;
 
     private void setThrottle(double throttle) {
         intakeLeft.setThrottle(throttle);
